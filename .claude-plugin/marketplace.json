@@ -2497,6 +2497,15 @@
       "homepage": "https://mlflow.org/"
     },
     {
+      "name": "mohammad",
+      "description": "ستايل محمد: فيديو تعريفي عربي عمودي بأسلوب الموشن تايبوغرافي من صورة الشخص ومعلوماته",
+      "author": {
+        "name": "محمد الطيب"
+      },
+      "source": "./plugins/mohammad",
+      "category": "productivity"
+    },
+    {
       "name": "monday-crm",
       "description": "Run your monday CRM in plain language. Build a pipeline from scratch, start the day with a ranked deal briefing, spin up a forecast dashboard, audit board health, clean up messy data in bulk, and turn meeting notes into deal updates. Every skill writes back into monday as a real update, doc, or dashboard. Built on the official monday MCP connector.",
       "author": {

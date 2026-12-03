@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cai;font-weight:300;src:url(fonts/cairo-arabic-300-normal.woff2)}
+@font-face{font-family:Cai;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2)}
+@font-face{font-family:Cai;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Cai;font-weight:900;src:url(fonts/cairo-arabic-900-normal.woff2)}
+:root{--p:{{accent}};--bg:{{bg}};--fg:#111214}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;isolation:isolate;background:var(--bg);
+  font-family:Cai,"DejaVu Sans",sans-serif;color:var(--fg)}
+.abs{position:absolute}
+.hide{display:none!important}
+.acc{color:var(--p)}
+.corner{position:absolute;font-size:20px;letter-spacing:1px;opacity:.5;white-space:nowrap}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:18px;direction:ltr}
+.guide{position:absolute;border-color:rgba(90,70,50,.3);border-style:dashed;border-width:0}
+.glab{position:absolute;font-family:"DejaVu Sans Mono";font-size:15px;color:rgba(90,70,50,.7);direction:ltr}
+.diff{color:#fff;mix-blend-mode:difference}
+.title{position:absolute;white-space:nowrap;font-weight:900;line-height:1.05}
+.pill{position:absolute;height:130px;border-radius:65px;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:70px;white-space:nowrap;padding:0 54px}
+.small{font-weight:700;letter-spacing:3px}
+.tag{position:absolute;background:var(--p);color:#fff;font-size:20px;padding:1px 12px;border-radius:6px;white-space:nowrap;font-weight:700}
+.handle{position:absolute;width:14px;height:14px;background:#fff;border:2.5px solid var(--p)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute"><defs id="fdefs"></defs></svg>
+
+  <div id="guides" class="abs" style="inset:0">
+    <div class="guide" style="left:0;right:0;top:720px;border-top-width:2px"></div>
+    <div class="guide" style="left:0;right:0;top:1000px;border-top-width:2px"></div>
+    <div class="guide" style="top:0;bottom:0;left:110px;border-left-width:2px"></div>
+    <div class="guide" style="top:0;bottom:0;left:970px;border-left-width:2px"></div>
+    <div class="glab" style="left:120px;top:690px">192 px</div>
+    <div class="glab" style="left:880px;top:1010px">860 px</div>
+  </div>
+
+  <!-- S1 -->
+  <div id="s1" class="abs" style="inset:0">
+    <div id="cur0" class="abs" style="left:537px;top:790px;width:6px;height:150px;background:#c8ff3d"></div>
+    <div id="greet" class="abs" style="top:760px;font-weight:900;font-size:150px;line-height:1.25;white-space:nowrap"></div>
+    <div id="caret" class="abs" style="width:6px;height:150px;background:var(--p)"></div>
+    <div id="hl" class="abs" style="background:{{accent_soft}};border:2px solid var(--p)"></div>
+    <div id="frame1" class="abs" style="border:2.5px solid var(--p)">
+      <div class="handle" style="left:-8px;top:-8px"></div><div class="handle" style="right:-8px;top:-8px"></div>
+      <div class="handle" style="left:-8px;bottom:-8px"></div><div class="handle" style="right:-8px;bottom:-8px"></div>
+      <div class="handle" style="left:calc(50% - 7px);top:-8px"></div><div class="handle" style="left:calc(50% - 7px);bottom:-8px"></div>
+      <div class="tag" style="right:-3px;top:-38px">إطار · تحية</div>
+      <div class="tag" style="left:50%;bottom:-44px;transform:translateX(-50%);font-family:'DejaVu Sans Mono';font-size:16px;direction:ltr;font-weight:400">920 × 200</div>
+    </div>
+  </div>
+
+  <!-- kitchen vector -->
+  <svg id="kit" class="abs" width="1080" height="{{sil_hpx}}" viewBox="0 0 {{sil_w}} {{sil_h}}" style="left:0px;top:{{sil_top}}px;overflow:visible">
+    <path id="kFill" fill="#0B0B0F" opacity="0" d="{{sil_d}}"/>
+    <g id="kStroke" fill="none" stroke="{{accent}}" stroke-width="4.5"><path d="{{sil_d}}"/></g>
+    <g id="anchors"></g>
+  </svg>
+  <div id="vlab" class="abs" style="right:60px;top:300px;font-size:20px;color:#776">
+    <div style="background:#fff;border:1px solid #ccc;padding:2px 12px;border-radius:5px;display:inline-block">متجه · {{first_name}}.svg</div>
+    <div id="vcount" style="margin-top:6px;font-size:18px"></div>
+  </div>
+  <div id="pen" class="abs" style="left:0;top:0">
+    <svg width="34" height="34" viewBox="0 0 24 24" style="position:absolute;left:-4px;top:-30px"><path d="M3 21 L7 11 L15 3 L21 9 L13 17 Z" fill="#fff" stroke="#111" stroke-width="1.6"/><circle cx="9" cy="15" r="1.6" fill="#111"/></svg>
+    <div class="tag" style="background:#111;color:#fff;left:26px;top:-6px;font-size:17px">قلم P</div>
+  </div>
+
+  <!-- S3 titles -->
+  <div id="t0" class="title diff" style="left:0;right:0;text-align:center;top:540px;font-size:320px">{{i_am}}</div>
+  <div id="t1" class="title diff" style="left:0;right:0;text-align:center;top:380px">
+    <div class="fit" data-w="1000" style="font-size:270px;line-height:1.0;white-space:nowrap">{{name_line1}}</div>
+    <div class="fit" data-w="1000" style="font-size:270px;line-height:1.0;white-space:nowrap">{{name_line2}}</div>
+    <div class="small" style="font-size:32px;margin-top:24px">{{title}} · {{years}}</div>
+  </div>
+  <div id="t2a" class="title diff fit" data-w="860" style="right:110px;top:380px;font-size:270px">{{title_line1}}</div>
+  <div id="t2b" class="title diff fit" data-w="880" style="left:90px;top:690px;font-size:250px">{{title_line2}}</div>
+  <div id="alab" class="abs" style="right:80px;top:380px">
+    <div class="tag" style="right:0;top:-34px;font-size:16px">نص · ٢٧٠ / ثقيل</div>
+    <div class="tag" style="right:-20px;top:640px;font-size:16px">تخطيط تلقائي ↕ ٠</div>
+    <div class="abs" style="right:-8px;top:0;width:2px;height:630px;background:var(--p)"></div>
+  </div>
+  <div id="t3" class="title" style="left:0;right:0;text-align:center;top:360px">
+    <div class="acc" style="font-size:520px;line-height:.95">{{years_num}}</div>
+    <div style="font-size:230px;line-height:1.0;white-space:nowrap" class="fit" data-w="980">{{years_word}}</div>
+    <div class="small" style="font-size:30px;margin-top:20px;letter-spacing:6px">{{years_sub}}</div>
+  </div>
+
+  <!-- S4 contrast (light) -->
+  <div id="s4" class="abs" style="inset:0;background:{{dark}};color:#F4F5F8">
+    <div class="abs small" style="left:0;right:0;top:700px;text-align:center;font-size:24px;opacity:.5">{{toggle_label}}</div>
+    <div id="offL" class="abs small" style="left:160px;top:850px;font-size:24px">إيقاف</div>
+    <div id="onL" class="abs small" style="left:840px;top:850px;font-size:24px">تشغيل</div>
+    <div id="track4" class="abs" style="left:350px;top:800px;width:380px;height:180px;border-radius:90px;background:#2a2a31"></div>
+    <div id="knob" class="abs" style="top:815px;width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:none"></div>
+    <div id="cap1" class="abs" style="left:0;right:0;top:1060px;text-align:center;font-weight:900;font-size:86px;color:#6d6d75;white-space:nowrap">{{toggle_off}}</div>
+    <div id="cap2" class="abs" style="left:0;right:0;top:1060px;text-align:center;font-weight:900;font-size:86px;white-space:nowrap">{{toggle_on_a}} <span class="acc">+</span> {{toggle_on_b}}</div>
+  </div>
+  <div id="circ" class="abs" style="border-radius:50%;background:{{bg}}"></div>
+
+  <!-- S5a list -->
+  <div id="s5a" class="abs" style="inset:0">
+    <div id="cnt" class="abs" style="left:0;right:0;top:640px;text-align:center;font-family:'DejaVu Sans Mono';font-size:24px;opacity:.6;direction:ltr"></div>
+    <div id="fixW" class="abs" style="left:0;right:0;top:690px;text-align:center;font-weight:300;font-size:130px;line-height:1.2">
+      <span style="position:relative;display:inline-block">{{list_verb}}
+        <svg class="abs" style="left:-10px;bottom:8px;overflow:visible" width="300" height="40" viewBox="0 0 300 40"><path id="ulA" d="M290 18 C 230 34, 150 4, 85 22 S 20 26, 5 14" fill="none" stroke="{{accent}}" stroke-width="7" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div id="item" class="abs fit" data-w="960" style="left:0;right:0;top:840px;text-align:center;font-weight:900;font-size:150px;white-space:nowrap;line-height:1.2"></div>
+  </div>
+
+  <!-- S5b steps (vertical) -->
+  <div id="s5b" class="abs" style="inset:0">
+    <div id="hw" class="abs" style="right:90px;top:330px;font-size:54px;font-weight:300;white-space:nowrap">{{steps_label}}
+      <div class="abs" style="left:0;right:0;bottom:2px;height:3px;background:var(--fg)"></div></div>
+    <div id="track" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+      <svg id="waves" class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible"></svg>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div id="s6" class="abs" style="inset:0">
+    <div id="card" class="abs" style="right:80px;top:420px;width:920px">
+      <div id="c1" class="fit" data-w="920" style="font-weight:900;font-size:180px;line-height:1.1;white-space:nowrap">{{full_name}}</div>
+      <div id="c2" style="height:4px;background:var(--fg);margin:14px 0 18px;transform-origin:right"></div>
+      <div id="c3" style="display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;gap:40px">
+        <span class="fit" data-w="560" style="font-weight:900;font-size:62px">{{title}}</span>
+        <span class="fit" data-w="320" style="font-weight:900;font-size:62px">{{offer}}</span>
+      </div>
+      <div id="c4" class="small" style="font-size:25px;margin-top:10px;line-height:1.7;opacity:.85">{{services_line}}</div>
+      <div id="c5" style="margin-top:40px">
+        <div style="font-weight:900;font-size:240px;line-height:1;position:relative;white-space:nowrap;display:inline-block">{{years}}
+          <svg class="abs" style="left:0;bottom:-26px;overflow:visible" width="640" height="50" viewBox="0 0 640 50">
+            <path id="ul6" d="M630 24 C 500 44, 370 6, 240 28 S 60 18, 10 34" fill="none" stroke="{{accent}}" stroke-width="9" stroke-linecap="round"/>
+          </svg></div>
+        <div style="margin-top:60px"><span style="background:var(--p);color:#fff;font-weight:900;font-size:30px;padding:8px 38px;border-radius:40px;white-space:nowrap">{{badge}}</span></div>
+      </div>
+    </div>
+    <div id="logo" class="abs" style="left:0;right:0;top:700px;text-align:center">
+      <div class="fit" data-w="940" style="font-weight:900;font-size:170px;line-height:1.15;white-space:nowrap">{{full_name}}</div>
+      <div class="small" style="font-size:32px;margin-top:4px;letter-spacing:5px">{{title}} — {{years}}</div>
+      <div class="small" style="font-size:23px;margin-top:12px;letter-spacing:4px;opacity:.7">{{services_short}}</div>
+    </div>
+    <div class="abs" style="left:0;right:0;top:1120px;text-align:center">
+      <span id="cta" style="font-size:44px;font-weight:400;white-space:nowrap;display:inline-block;min-height:80px"></span>
+    </div>
+    <div id="cur2" class="abs" style="width:4px;height:58px;background:var(--p)"></div>
+  </div>
+
+  <div id="ncur" class="abs" style="left:0;top:0;z-index:20">
+    <svg width="30" height="36" viewBox="0 0 24 30" style="position:absolute;left:0;top:0"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 16 L20 16 Z" fill="{{accent}}" stroke="#fff" stroke-width="1.6"/></svg>
+    <div class="tag" style="left:22px;top:30px;font-size:17px">{{first_name}}</div>
+  </div>
+
+  <div id="corners" class="abs" style="inset:0;z-index:30">
+    <div class="corner" style="right:44px;top:44px">{{title}} — {{offer}}</div>
+    <div class="corner mono" style="left:44px;bottom:44px" id="tc"></div>
+    <div class="corner" style="right:44px;bottom:44px">{{corner_br}}</div>
+  </div>
+</div>
+
+<script>
+Promise.all(['300','400','700','900'].map(w=>document.fonts.load(w+' 100px Cai','السلام'))).then(()=>{
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,x)=>a+(b-a)*x;
+const show=(el,v)=>el.classList.toggle('hide',!v);
+const ns='http://www.w3.org/2000/svg';
+const fdefs=$('fdefs'),F={};
+function mb(n){if(!F[n]){const f=document.createElementNS(ns,'filter');f.id='mb_'+n;
+ f.setAttribute('x','-60%');f.setAttribute('y','-60%');f.setAttribute('width','220%');f.setAttribute('height','220%');
+ const g=document.createElementNS(ns,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);fdefs.appendChild(f);F[n]=g;}return F[n];}
+function blur(el,n,ax,ay=0){if(ax<0.3&&ay<0.3){el.style.filter='';return;}mb(n).setAttribute('stdDeviation',ax+' '+ay);el.style.filter='url(#mb_'+n+')';}
+function slide(el,n,t,tin,tout,dist=700,dur=0.25){
+  if(t<tin||t>tout+dur){show(el,false);return 0;}
+  show(el,true);let x=0,b=0;
+  if(t<tin+dur){const p=eo(seg(t,tin,tin+dur));x=lerp(dist,0,p);b=lerp(45,0,p);}
+  else if(t>tout){const p=eio(seg(t,tout,tout+dur));x=lerp(0,-1200,p);b=lerp(0,55,p);}
+  el.style.transform=`translateX(${x}px)`;blur(el,n,b);return 1;}
+function drawPath(p,pr){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-pr);}
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+// fit text
+document.querySelectorAll('.fit').forEach(el=>{const max=+el.dataset.w;let fs=parseFloat(getComputedStyle(el).fontSize);
+  const span=document.createElement('span');span.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-weight:'+getComputedStyle(el).fontWeight;
+  span.style.fontSize=fs+'px';span.textContent=el.textContent;$("stage").appendChild(span);
+  while(span.getBoundingClientRect().width>max&&fs>20){fs-=4;span.style.fontSize=fs+'px';} el.style.fontSize=fs+'px';span.remove();});
+function fitItem(el,txt,base,max){el.style.fontSize=base+'px';el.textContent=txt;
+  const s=document.createElement('span');s.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-weight:900;font-size:${base}px`;s.textContent=txt;$("stage").appendChild(s);
+  let fs=base;while(s.getBoundingClientRect().width>max&&fs>20){fs-=4;s.style.fontSize=fs+'px';}s.remove();el.style.fontSize=fs+'px';}
+
+// ---- silhouette
+const sps=[...document.querySelectorAll('#kStroke path')];const lens=sps.map(p=>p.getTotalLength());const TOT=lens[0];
+const anchors=[];const NA=40;for(let k=0;k<NA;k++){const pt=sps[0].getPointAtLength(TOT*k/NA);const a=document.createElementNS(ns,'rect');
+ a.setAttribute('x',pt.x-9);a.setAttribute('y',pt.y-9);a.setAttribute('width',18);a.setAttribute('height',18);a.setAttribute('fill','{{bg}}');a.setAttribute('stroke','{{accent}}');a.setAttribute('stroke-width',4);
+ $('anchors').appendChild(a);anchors.push({a,at:k/NA});}
+const KS=1080/{{sil_w}}, KT={{sil_top}};
+// ---- steps (vertical)
+const steps={{steps_js}},ST=[13.0,13.7,14.4,15.1],SP=330,CY=920;
+const track=$('track'),waves=$('waves'),pills=[],waveP=[];
+steps.forEach((s,i)=>{const cy=CY+i*SP;
+  const p=document.createElement('div');p.className='pill';p.textContent=s;track.appendChild(p);
+  const w=p.getBoundingClientRect().width;p.style.left=(540-w/2)+'px';p.style.top=(cy-65)+'px';
+  const lab=document.createElement('div');lab.className='abs';lab.style.cssText=`left:${540+w/2+22}px;top:${cy-12}px;font-family:'DejaVu Sans Mono';font-size:18px;opacity:.6;direction:ltr`;lab.textContent='STEP 0'+(i+1);track.appendChild(lab);
+  pills.push({p,lab,w,cy});});
+pills.forEach((o,i)=>{if(i===pills.length-1)return;const y0=o.cy+65+12,y1=o.cy+SP-65-12;let d=`M540 ${y0}`;
+  for(let k=1;k<=40;k++){const y=lerp(y0,y1,k/40),x=540+Math.sin(k/40*Math.PI*2)*30;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;}
+  const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke','{{accent}}');path.setAttribute('stroke-width','4');waves.appendChild(path);
+  const head=document.createElementNS(ns,'path');head.setAttribute('d',`M527 ${y1-20} L540 ${y1} L553 ${y1-20}`);head.setAttribute('fill','none');head.setAttribute('stroke','{{accent}}');head.setAttribute('stroke-width','4');waves.appendChild(head);
+  const c=document.createElementNS(ns,'circle');c.setAttribute('cx',540);c.setAttribute('cy',y0);c.setAttribute('r',6);c.setAttribute('fill','{{bg}}');c.setAttribute('stroke','{{accent}}');c.setAttribute('stroke-width',3);waves.appendChild(c);
+  waveP.push({path,head,c});});
+
+const items={{services_js}};
+const GREET={{greeting_js}},CTA={{cta_js}};
+let gW=0;
+function cursorAt(x,y,sc=1){const c=$('ncur');show(c,true);c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`scale(${sc})`;}
+
+const OLD=[0,2,4,8.5,10.3,16,20],NEW=[0,2.5,5,10,12.3,18.5,23];
+function remap(T){for(let i=0;i<6;i++){if(T<NEW[i+1]||i===5){return OLD[i]+(T-NEW[i])*(OLD[i+1]-OLD[i])/(NEW[i+1]-NEW[i]);}}}
+function render(T){const t=remap(T);
+  const st=$('stage');
+  const inList=t>=10.3&&t<13.0;let li=inList?Math.min(4,Math.floor((t-10.3)/0.5)):-1;
+  const blue=inList&&li%2===1;
+  st.style.background=t<0.25?'#0B0B0F':blue?'{{accent}}':'';st.style.color=blue?'#fff':'';
+  const fr=Math.floor(T*30)%30;$('tc').textContent=`${String(Math.floor(T)).padStart(2,'0')}:${String(fr).padStart(2,'0')}`;
+  $('corners').style.color=(t>=8.5&&t<10.0)||blue?'#F4F5F8':'';
+  show($('guides'),t<2.0);$('guides').style.opacity=t<0.25?.4:1;
+  show($('ncur'),false);
+
+  // S1
+  show($('s1'),t<2.0);show($('cur0'),t<0.25);
+  if(t<2.0){const g=$('greet');if(!gW){g.textContent=GREET;gW=g.getBoundingClientRect().width;}
+    const n=t<0.25?0:Math.min(GREET.length,Math.floor(seg(t,0.25,0.85)*GREET.length)+1);
+    g.textContent=GREET.slice(0,n);g.style.right=(540-gW/2)+'px';
+    const r=g.getBoundingClientRect();
+    show($('caret'),t>=0.25&&t<0.95&&(t<0.85||Math.floor(t*8)%2===0));
+    $('caret').style.left=(r.left-12)+'px';$('caret').style.top=(r.top+r.height/2-75)+'px';
+    const hp=eo(seg(t,1.05,1.3));show($('hl'),t>=1.05&&t<1.45);
+    $('hl').style.top=(r.top+18)+'px';$('hl').style.height=(r.height-36)+'px';
+    $('hl').style.left=(r.right+20-(r.width+40)*hp)+'px';$('hl').style.width=((r.width+40)*hp)+'px';
+    const f=$('frame1');show(f,t>=1.4);const fp=eo(seg(t,1.4,1.6));
+    f.style.left=(r.left-36)+'px';f.style.top=(r.top+8)+'px';f.style.width=(r.width+72)+'px';f.style.height=(r.height-16)+'px';f.style.opacity=fp;f.style.transform=`scale(${lerp(1.06,1,fp)})`;
+    if(t>=0.25){let cx,cy;
+      if(t<0.95){const p=eio(seg(t,0.25,0.95));cx=lerp(760,820,p);cy=lerp(1300,1150,p);}
+      else if(t<1.05){const p=eio(seg(t,0.95,1.05));cx=lerp(820,r.right+20,p);cy=lerp(1150,r.top+30,p);}
+      else if(t<1.3){const p=eo(seg(t,1.05,1.3));cx=lerp(r.right+20,r.left-20,p);cy=lerp(r.top+30,r.bottom-30,p);}
+      else{const p=eio(seg(t,1.4,1.9));cx=lerp(r.left-20,r.left+60,p);cy=lerp(r.bottom-30,r.bottom+200,p);}
+      cursorAt(cx,cy);}
+  }
+
+  // kitchen
+  const kOn=t>=2.0&&t<8.5;show($('kit'),kOn);show($('pen'),t>=2.0&&t<3.5);show($('vlab'),t>=2.1&&t<3.9);
+  if(kOn){const pr=eio(seg(t,2.05,3.35));let acc=pr*TOT;
+    sps.forEach((p,i)=>{const L=lens[i];const loc=clamp(acc/L);acc-=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-loc);});
+    let vc=0;anchors.forEach(o=>{const v=pr>=o.at-0.001;o.a.style.opacity=v?(1-seg(t,3.5,3.7)):0;if(v)vc++;});
+    $('vcount').textContent=AR(Math.round(pr*{{sil_n}}))+' نقطة';
+    let rem=pr*TOT,pt=null;for(let i=0;i<sps.length;i++){if(rem<=lens[i]||i===sps.length-1){pt=sps[i].getPointAtLength(Math.min(rem,lens[i]));break;}rem-=lens[i];}
+    $('kFill').setAttribute('opacity',seg(t,3.4,3.55));$('kStroke').style.opacity=1-seg(t,3.45,3.6);
+    const sh=eio(seg(t,3.75,4.2));const y=lerp(0,120,sh),sc=1;
+    $('kit').style.transformOrigin='50% 100%';$('kit').style.transform=`translateY(${y}px) scale(${sc})`;
+    const wb=t>=7.4?lerp(0,20,seg(t,7.4,7.7)):0;$('kit').style.filter=wb?`blur(${wb}px)`:'';$('kit').style.opacity=t>=7.4?lerp(1,.6,seg(t,7.4,7.7)):1;
+    if(pt){$('pen').style.left=(0+pt.x*KS)+'px';$('pen').style.top=(KT+pt.y*KS)+'px';}
+  }
+
+  // S3
+  const a0=slide($('t0'),'t0',t,3.85,4.3,0,0.15);
+  if(a0&&t<4.0){$('t0').style.transform=`scale(${lerp(1.3,1,eo(seg(t,3.85,4.0)))})`;$('t0').style.filter='';}
+  slide($('t1'),'t1',t,4.35,5.65,800);
+  slide($('t2a'),'t2a',t,6.1,7.3,800);slide($('t2b'),'t2b',t,6.25,7.3,800);
+  show($('alab'),t>=6.6&&t<7.3);$('alab').style.opacity=eo(seg(t,6.6,6.75));
+  const t3=t>=7.45&&t<8.5;show($('t3'),t3);
+  if(t3){const p=eo(seg(t,7.45,7.7));$('t3').style.transform=`scale(${lerp(1.25,1,p)})`;blur($('t3'),'t3',lerp(40,0,p));$('t3').style.opacity=p;}
+
+  // S4
+  const s4=t>=8.5&&t<10.3;show($('s4'),s4);
+  if(s4){const on=eio(seg(t,9.4,9.6));
+    $('knob').style.left=lerp(565,365,on)+'px';
+    $('track4').style.background=on>0.5?'{{accent}}':'#2a2a31';
+    $('onL').style.color=on>0.5?'{{accent}}':'';$('onL').style.opacity=on>0.5?1:.45;$('offL').style.opacity=on>0.5?.3:.8;
+    show($('cap1'),t>=8.7&&t<9.45);$('cap1').style.opacity=eo(seg(t,8.7,8.9));
+    show($('cap2'),t>=9.45);const c2=eo(seg(t,9.45,9.65));$('cap2').style.transform=`scale(${lerp(1.15,1,c2)})`;blur($('cap2'),'cap2',lerp(30,0,c2));
+    let cx,cy;if(t<9.35){const p=eio(seg(t,8.8,9.35));cx=lerp(860,640,p);cy=lerp(1300,890,p);}else{const p=eio(seg(t,9.4,9.6));cx=lerp(640,440,p);cy=890;}
+    if(t<10.0)cursorAt(cx,cy,(t>=9.35&&t<9.42)?0.85:1);}
+  const cw=t>=10.0&&t<10.3;show($('circ'),cw);
+  if(cw){const r=lerp(75,2300,eio(seg(t,10.0,10.28)));const c=$('circ');c.style.width=c.style.height=2*r+'px';c.style.left=(440-r)+'px';c.style.top=(890-r)+'px';}
+
+  // S5a
+  show($('s5a'),inList);
+  if(inList){const ti=10.3+li*0.5,p=eo(seg(t,ti,ti+0.14));
+    const it=$('item');if(it.dataset.i!=li){fitItem(it,items[li],li===0?150:190,960);it.dataset.i=li;}
+    it.style.top=(li===0?880:800)+'px';
+    $('cnt').textContent=`0${li+1} / 0${items.length}`;
+    it.style.transform=`translateX(${lerp(260,0,p)}px)`;blur(it,'item',lerp(40,0,p));it.style.opacity=lerp(.2,1,p);
+    show($('fixW'),li===0);drawPath($('ulA'),eo(seg(t,10.4,10.65)));}
+
+  // S5b
+  const sb=t>=13.0&&t<16.0;show($('s5b'),sb);
+  if(sb){let k=0,mv=0;for(let j=1;j<ST.length;j++){const m=eio(seg(t,ST[j],ST[j]+0.3));k+=m;if(m>0&&m<1)mv=Math.sin(m*Math.PI);}
+    let ty=-k*SP,bl=mv*36;
+    if(t>15.7){const e=seg(t,15.7,16.0);ty-=1400*eio(e);bl=80*e;}
+    track.style.transform=`translateY(${ty}px)`;blur(track,'track',0,bl);
+    $('hw').style.opacity=eo(seg(t,13.0,13.2))*(1-seg(t,15.7,15.9));
+    pills.forEach(({p,lab},i)=>{const on=t>=ST[i];p.style.visibility=lab.style.visibility=on?'visible':'hidden';
+      const cur=on&&(i===ST.length-1||t<ST[i+1]);
+      p.style.background=cur?'{{accent}}':'transparent';p.style.color=cur?'#fff':'#111214';p.style.border=cur?'4px solid {{accent}}':'4px solid #111214';
+      const pp=eo(seg(t,ST[i],ST[i]+0.2));p.style.transform=`scale(${lerp(.7,1,pp)})`;p.style.opacity=pp;});
+    waveP.forEach(({path,head,c},j)=>{const pr=seg(t,ST[j+1]-0.02,ST[j+1]+0.25);drawPath(path,eo(pr));head.style.opacity=pr>=1?1:0;c.style.opacity=pr>0?1:0;});
+  }
+
+  // S6
+  const s6=t>=16.0;show($('s6'),s6);
+  if(s6){['c1','c2','c3','c4','c5'].forEach((id,i)=>{const p=eo(seg(t,16.0+i*0.06,16.35+i*0.06));const el=$(id);
+      if(id==='c2'){el.style.transform=`scaleX(${p})`;}else{el.style.transform=`translateX(${lerp(500,0,p)}px)`;blur(el,id,lerp(55,0,p));}el.style.opacity=p;});
+    drawPath($('ul6'),eo(seg(t,16.55,16.95)));
+    const out=eio(seg(t,17.2,17.45));$('card').style.opacity=1-out;$('card').style.transform=`scale(${lerp(1,.85,out)})`;$('card').style.filter=out>0?`blur(${out*18}px)`:'';show($('card'),out<1);
+    const lin=eo(seg(t,17.35,17.65));$('logo').style.opacity=lin;$('logo').style.transform=`scale(${lerp(1.12,1,lin)})`;$('logo').style.filter=lin<1?`blur(${(1-lin)*16}px)`:'';
+    const n=t<18.0?0:Math.min(CTA.length,Math.floor(seg(t,18.0,19.1)*CTA.length)+1);
+    const c=$('cta');c.textContent=CTA.slice(0,n);const r=c.getBoundingClientRect();
+    let vis=t>=17.75&&t<19.8;if(t>=19.1)vis=vis&&(Math.floor((t-19.1)/0.25)%2===0);else if(t<18.0)vis=vis&&Math.floor(t*4)%2===0;
+    show($('cur2'),vis);$('cur2').style.left=(n?r.left-12:538)+'px';$('cur2').style.top='1134px';}
+}
+window.render=render;
+});
+</script>
+</body>
+</html>
